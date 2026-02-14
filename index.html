@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vajra Fitness | India's Premium Fitness Destination</title>
+    <meta name="description" content="Vajra Fitness is Mumbai's premier luxury gym. World-class equipment, celebrity trainers, functional akhada, and steam recovery. Located in Bandra West.">
+    <meta name="keywords" content="gym mumbai, bandra gym, personal training, power yoga, crossfit india, luxury gym india, Vajra Fitness, fitness center">
+    <meta name="author" content="Vajra Fitness">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vajrafitness.in/">
+    <meta property="og:title" content="Vajra Fitness | Forged in Iron">
+    <meta property="og:description" content="Experience the new standard of Indian fitness. Modern equipment. Ancient grit.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vajra: {
+                            black: '#0a0a0a',
+                            dark: '#171717',
+                            saffron: '#FF9933', // Indian Saffron
+                            gold: '#FFD700',
+                            charcoal: '#262626'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        display: ['Teko', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- JSON-LD Schema for Local Business (Indian Context) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ExerciseGym",
+      "name": "Vajra Fitness",
+      "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48",
+      "@id": "",
+      "url": "https://www.vajrafitness.in",
+      "telephone": "+91-98765-43210",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Plot 108, Linking Road, Bandra West",
+        "addressLocality": "Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "400050",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 19.0596,
+        "longitude": 72.8295
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "05:30",
+        "closes": "23:00"
+      },
+      "priceRange": "₹₹₹"
+    }
+    </script>
+
+    <style>
+        .hero-gradient {
+            background: linear-gradient(to top, #0a0a0a 0%, transparent 80%),
+                        linear-gradient(to right, rgba(10,10,10,0.9) 0%, rgba(255,153,51,0.1) 100%);
+        }
+        
+        .saffron-glow {
+            box-shadow: 0 0 25px rgba(255, 153, 51, 0.2);
+        }
+
+        /* Enhanced Animation Classes */
+        .reveal {
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); /* Custom smooth easing */
+        }
+
+        .slide-up { transform: translateY(60px); }
+        .slide-left { transform: translateX(-60px); }
+        .slide-right { transform: translateX(60px); }
+        .zoom-in { transform: scale(0.92); }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translate(0) scale(1);
+        }
+
+        /* Staggered Delays for Grid Items */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        
+        /* Indian pattern overlay subtle */
+        .pattern-overlay {
+            background-image: radial-gradient(#FF9933 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.05;
+        }
+
+        /* Map styling to fit dark theme */
+        .map-filter {
+            filter: grayscale(100%) invert(90%) contrast(85%);
+            transition: filter 0.5s ease;
+        }
+        .map-container:hover .map-filter {
+            filter: grayscale(0%) invert(0%);
+        }
+
+        /* Scrollbar hide utility */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-vajra-black text-gray-200 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-vajra-black/95 backdrop-blur-md border-b border-vajra-saffron/20" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <div class="relative transform transition-transform group-hover:scale-110">
+                        <i data-lucide="zap" class="h-8 w-8 text-vajra-saffron fill-current"></i>
+                    </div>
+                    <span class="font-display font-semibold text-3xl text-white tracking-widest uppercase">VAJRA<span class="text-vajra-saffron">.</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#experience" class="text-sm font-bold uppercase tracking-wider hover:text-vajra-saffron transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-vajra-saffron after:transition-all hover:after:w-full">Experience</a>
+                    <a href="#classes" class="text-sm font-bold uppercase tracking-wider hover:text-vajra-saffron transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-vajra-saffron after:transition-all hover:after:w-full">Training</a>
+                    <a href="#plans" class="text-sm font-bold uppercase tracking-wider hover:text-vajra-saffron transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-vajra-saffron after:transition-all hover:after:w-full">Plans</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-vajra-saffron text-vajra-black font-bold uppercase tracking-wider rounded-sm hover:bg-white transition-all transform hover:-translate-y-0.5 shadow-lg shadow-vajra-saffron/20">
+                        Book Free Trial
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-vajra-saffron focus:outline-none">
+                        <i data-lucide="menu" class="h-8 w-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-vajra-dark border-t border-vajra-saffron/20 transition-all duration-300 ease-in-out">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#experience" class="block px-3 py-2 text-base font-bold uppercase text-gray-300 hover:text-vajra-saffron">Experience</a>
+                <a href="#classes" class="block px-3 py-2 text-base font-bold uppercase text-gray-300 hover:text-vajra-saffron">Training</a>
+                <a href="#plans" class="block px-3 py-2 text-base font-bold uppercase text-gray-300 hover:text-vajra-saffron">Membership</a>
+                <a href="#contact" class="block w-full text-center mt-4 px-5 py-3 bg-vajra-saffron text-black font-bold uppercase rounded-sm">Book Trial</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?q=80&w=1470&auto=format&fit=crop" 
+                alt="Indian Athlete Training" 
+                class="w-full h-full object-cover object-center scale-105 animate-[pulse_10s_ease-in-out_infinite]"
+            >
+            <div class="absolute inset-0 hero-gradient"></div>
+            <div class="absolute inset-0 pattern-overlay"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+            <div class="inline-block px-4 py-1.5 mb-6 border-l-4 border-vajra-saffron bg-vajra-black/60 backdrop-blur-md reveal zoom-in">
+                <span class="text-white font-bold text-sm tracking-widest uppercase">Mumbai's Largest Luxury Fitness Hub</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-display font-bold text-white mb-2 leading-[0.9] reveal slide-up delay-100">
+                FORGED IN <br>
+                <span class="text-vajra-saffron">IRON & SOUL</span>
+            </h1>
+            <p class="mt-6 max-w-2xl mx-auto text-xl text-gray-300 mb-10 reveal slide-up delay-200 font-light">
+                Traditional strength meets modern science. Join the tribe at Bandra's most exclusive fitness destination.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal slide-up delay-300">
+                <a href="#contact" class="px-10 py-4 bg-vajra-saffron text-black font-display text-xl font-bold uppercase tracking-wide rounded-sm hover:bg-white transition-all transform hover:-translate-y-1 shadow-[0_0_20px_rgba(255,153,51,0.4)]">
+                    Start Your Journey
+                </a>
+                <a href="#experience" class="px-10 py-4 bg-transparent border border-white/30 text-white font-display text-xl font-bold uppercase tracking-wide rounded-sm hover:border-vajra-saffron hover:text-vajra-saffron transition-all">
+                    Explore Club
+                </a>
+            </div>
+        </div>
+
+        <!-- Social Proof Ticker -->
+        <div class="absolute bottom-0 w-full bg-vajra-black/80 border-t border-white/10 py-4 overflow-hidden">
+            <div class="flex gap-12 justify-center text-gray-500 font-display text-lg uppercase tracking-widest whitespace-nowrap animate-pulse">
+                <span>// 15,000 Sq Ft</span>
+                <span>// Valet Parking</span>
+                <span>// Steam & Sauna</span>
+                <span>// Healthy Cafe</span>
+                <span>// Biometric Access</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- The Vajra Experience -->
+    <section id="experience" class="py-24 bg-vajra-dark relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-vajra-saffron/5 skew-x-12 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 reveal slide-left">
+                    <div>
+                        <h2 class="text-vajra-saffron font-bold tracking-widest uppercase mb-2 text-sm">// The Facility</h2>
+                        <h3 class="text-4xl md:text-6xl font-display font-bold text-white mb-6">WORLD CLASS <br> STANDARD</h3>
+                        <p class="text-gray-400 text-lg leading-relaxed">
+                            Vajra Fitness isn't just a gym; it's a sanctuary for the dedicated. We've imported the finest Hammer Strength and Technogym equipment and fused it with a raw, motivating atmosphere inspired by traditional Indian Akhadas.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border-l-2 border-vajra-saffron pl-4 hover:bg-white/5 transition-colors p-2 rounded-r-md">
+                            <h4 class="text-2xl font-display font-bold text-white">Cafe V</h4>
+                            <p class="text-gray-500 text-sm mt-1">Protein shakes, Keto meals & Desi superfoods.</p>
+                        </div>
+                        <div class="border-l-2 border-vajra-saffron pl-4 hover:bg-white/5 transition-colors p-2 rounded-r-md">
+                            <h4 class="text-2xl font-display font-bold text-white">Recovery</h4>
+                            <p class="text-gray-500 text-sm mt-1">Steam, Sauna & Ice Baths for post-workout bliss.</p>
+                        </div>
+                        <div class="border-l-2 border-vajra-saffron pl-4 hover:bg-white/5 transition-colors p-2 rounded-r-md">
+                            <h4 class="text-2xl font-display font-bold text-white">The Arena</h4>
+                            <p class="text-gray-500 text-sm mt-1">Dedicated CrossFit & Functional training zone.</p>
+                        </div>
+                        <div class="border-l-2 border-vajra-saffron pl-4 hover:bg-white/5 transition-colors p-2 rounded-r-md">
+                            <h4 class="text-2xl font-display font-bold text-white">Valet</h4>
+                            <p class="text-gray-500 text-sm mt-1">Hassle-free parking in the heart of Bandra.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative reveal slide-right delay-200">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=1469&auto=format&fit=crop" class="rounded-sm object-cover h-64 w-full border border-white/10 grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105">
+                        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1375&auto=format&fit=crop" class="rounded-sm object-cover h-64 w-full border border-white/10 mt-8 grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Programs -->
+    <section id="classes" class="py-24 bg-vajra-black relative">
+        <!-- Separate background pattern to avoid z-index conflicts -->
+        <div class="absolute inset-0 pattern-overlay opacity-10 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="reveal slide-up">
+                    <h2 class="text-vajra-saffron font-bold tracking-widest uppercase mb-2 text-sm">// Programs</h2>
+                    <h3 class="text-4xl md:text-6xl font-display font-bold text-white">CULTIVATE POWER</h3>
+                </div>
+                <div class="hidden md:block reveal slide-left delay-100">
+                    <a href="#contact" class="text-white hover:text-vajra-saffron font-bold uppercase tracking-wide border-b border-vajra-saffron pb-1 transition-colors">Download Schedule</a>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="group relative overflow-hidden h-[450px] border border-white/10 hover:border-vajra-saffron/50 transition-colors reveal slide-up delay-100">
+                    <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=1469&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Power Yoga">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full transition-transform duration-500 group-hover:-translate-y-2">
+                        <div class="w-12 h-1 bg-vajra-saffron mb-4"></div>
+                        <h4 class="text-3xl font-display font-bold text-white mb-2 uppercase">Power Yoga</h4>
+                        <p class="text-gray-300 text-sm mb-4">Ancient flow meets modern strength. Improve flexibility and mental focus.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative overflow-hidden h-[450px] border border-white/10 hover:border-vajra-saffron/50 transition-colors reveal slide-up delay-200">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Functional Training">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full transition-transform duration-500 group-hover:-translate-y-2">
+                        <div class="w-12 h-1 bg-vajra-saffron mb-4"></div>
+                        <h4 class="text-3xl font-display font-bold text-white mb-2 uppercase">Functional Akhada</h4>
+                        <p class="text-gray-300 text-sm mb-4">Kettlebells, tires, and ropes. Raw strength conditioning for the urban warrior.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative overflow-hidden h-[450px] border border-white/10 hover:border-vajra-saffron/50 transition-colors reveal slide-up delay-300">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Weight Training">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full transition-transform duration-500 group-hover:-translate-y-2">
+                        <div class="w-12 h-1 bg-vajra-saffron mb-4"></div>
+                        <h4 class="text-3xl font-display font-bold text-white mb-2 uppercase">Hypertrophy</h4>
+                        <p class="text-gray-300 text-sm mb-4">Old school bodybuilding protocols with celebrity trainers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Motivational Gallery Section -->
+    <section class="py-24 bg-vajra-dark border-y border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center reveal slide-up">
+            <h2 class="text-vajra-saffron font-bold tracking-widest uppercase mb-2 text-sm">// The Grind</h2>
+            <h3 class="text-4xl md:text-6xl font-display font-bold text-white">IRON PARADISE</h3>
+        </div>
+        
+        <!-- Scrolling Gallery -->
+        <div class="flex space-x-4 overflow-x-auto pb-8 scrollbar-hide -mx-4 px-4 md:grid md:grid-cols-4 md:space-x-0 md:gap-4 md:overflow-visible justify-center">
+            <!-- Image 1 -->
+            <div class="flex-shrink-0 w-80 md:w-auto h-96 relative rounded-sm overflow-hidden group reveal zoom-in delay-100 border border-white/5">
+                <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <span class="text-vajra-saffron font-bold font-display text-xl uppercase tracking-wider">Olympic Racks</span>
+                </div>
+            </div>
+            <!-- Image 2 -->
+            <div class="flex-shrink-0 w-80 md:w-auto h-96 relative rounded-sm overflow-hidden group reveal zoom-in delay-200 border border-white/5">
+                <img src="https://images.unsplash.com/photo-1596356453261-0d265ae2520a?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <span class="text-vajra-saffron font-bold font-display text-xl uppercase tracking-wider">Cardio Deck</span>
+                </div>
+            </div>
+            <!-- Image 3 -->
+            <div class="flex-shrink-0 w-80 md:w-auto h-96 relative rounded-sm overflow-hidden group reveal zoom-in delay-300 border border-white/5">
+                <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=1469&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <span class="text-vajra-saffron font-bold font-display text-xl uppercase tracking-wider">Free Weights</span>
+                </div>
+            </div>
+            <!-- Image 4 -->
+            <div class="flex-shrink-0 w-80 md:w-auto h-96 relative rounded-sm overflow-hidden group reveal zoom-in delay-100 border border-white/5">
+                <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <span class="text-vajra-saffron font-bold font-display text-xl uppercase tracking-wider">MMA Zone</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Plans -->
+    <section id="plans" class="py-24 bg-vajra-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal zoom-in">
+                <h2 class="text-vajra-saffron font-bold tracking-widest uppercase mb-2 text-sm">// Membership</h2>
+                <h3 class="text-4xl md:text-6xl font-display font-bold text-white">JOIN THE TRIBE</h3>
+                <p class="text-gray-400 mt-4">Transparent pricing. No hidden admin fees.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Quarterly -->
+                <div class="bg-vajra-dark p-8 border border-white/10 hover:border-vajra-saffron transition-all reveal slide-left delay-100 group relative">
+                    <h4 class="text-2xl font-display font-bold text-white mb-2">QUARTERLY</h4>
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-xl text-vajra-saffron">₹</span>
+                        <span class="text-5xl font-display font-bold text-white">9,000</span>
+                        <span class="text-gray-500 ml-2 text-sm font-bold uppercase">+ GST</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-400 text-sm">
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> Full Gym Access</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> Locker Access</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> 1 Personal Training Session</li>
+                    </ul>
+                    <a href="#contact" class="block w-full text-center py-4 border border-white/20 text-white font-bold uppercase tracking-wider hover:bg-white hover:text-black hover:border-white transition-all">
+                        Enquire Now
+                    </a>
+                </div>
+
+                <!-- Annual (Popular) -->
+                <div class="bg-gradient-to-br from-vajra-charcoal to-black p-8 border-2 border-vajra-saffron transform md:-translate-y-4 saffron-glow reveal slide-up delay-200 group relative z-10">
+                    <div class="absolute top-0 right-0 bg-vajra-saffron text-black text-xs font-bold uppercase px-4 py-1">Best Value</div>
+                    <h4 class="text-2xl font-display font-bold text-white mb-2">ANNUAL</h4>
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-xl text-vajra-saffron">₹</span>
+                        <span class="text-5xl font-display font-bold text-white">24,000</span>
+                        <span class="text-gray-500 ml-2 text-sm font-bold uppercase">+ GST</span>
+                    </div>
+                    <p class="text-vajra-saffron text-xs mb-6 font-bold uppercase tracking-widest">Includes 2 Months Freeze</p>
+                    <ul class="space-y-4 mb-8 text-white text-sm">
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> All Club Access</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> Unlimited Group Classes</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> Steam & Sauna Access</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> Nutrition Consultation</li>
+                    </ul>
+                    <a href="#contact" class="block w-full text-center py-4 bg-vajra-saffron text-black font-bold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_15px_rgba(255,153,51,0.5)]">
+                        Enquire Now
+                    </a>
+                </div>
+
+                <!-- Couple -->
+                <div class="bg-vajra-dark p-8 border border-white/10 hover:border-vajra-saffron transition-all reveal slide-right delay-300 group relative">
+                    <h4 class="text-2xl font-display font-bold text-white mb-2">COUPLE / DUO</h4>
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-xl text-vajra-saffron">₹</span>
+                        <span class="text-5xl font-display font-bold text-white">40,000</span>
+                        <span class="text-gray-500 ml-2 text-sm font-bold uppercase">/ Year</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-400 text-sm">
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> 2 x Annual Memberships</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> Buddy Workout Sessions</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-vajra-saffron"></i> Joint Nutrition Plan</li>
+                    </ul>
+                    <a href="#contact" class="block w-full text-center py-4 border border-white/20 text-white font-bold uppercase tracking-wider hover:bg-white hover:text-black hover:border-white transition-all">
+                        Enquire Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Visit Us -->
+    <section id="contact" class="py-24 relative overflow-hidden bg-vajra-black">
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-vajra-dark border border-white/10 p-8 md:p-12 shadow-2xl flex flex-col md:flex-row gap-12 reveal slide-up">
+                
+                <!-- Contact Info & Map -->
+                <div class="md:w-1/3 space-y-8 flex flex-col h-full">
+                    <div>
+                        <h3 class="text-4xl font-display font-bold text-white mb-2">VISIT VAJRA</h3>
+                        <p class="text-gray-400">Walk in for a tour. No appointment needed.</p>
+                    </div>
+                    
+                    <div class="space-y-4 flex-grow">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-vajra-saffron/10 p-3">
+                                <i data-lucide="phone" class="w-6 h-6 text-vajra-saffron"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold uppercase">Call / WhatsApp</h5>
+                                <p class="text-gray-400 text-sm hover:text-vajra-saffron cursor-pointer transition-colors">+91 98765 43210</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-vajra-saffron/10 p-3">
+                                <i data-lucide="clock" class="w-6 h-6 text-vajra-saffron"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold uppercase">Gym Hours</h5>
+                                <p class="text-gray-400 text-sm">Mon-Sat: 5:30 AM - 11:00 PM<br>Sun: 7:00 AM - 9:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Container -->
+                    <div class="w-full h-64 rounded-sm overflow-hidden border border-white/20 relative group map-container mt-4">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.441168571436!2d72.8295!3d19.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c90b6a715f33%3A0x4a4d95b58321040!2sLinking%20Rd%2C%20Bandra%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1715694212457!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="map-filter absolute inset-0 w-full h-full">
+                        </iframe>
+                        <div class="absolute inset-0 pointer-events-none group-hover:pointer-events-auto bg-transparent"></div>
+                        <div class="absolute bottom-2 left-2 bg-vajra-black/80 px-2 py-1 text-xs text-vajra-saffron font-bold uppercase pointer-events-none">Linking Road, Bandra</div>
+                    </div>
+                </div>
+
+                <!-- Simple Enquiry Form -->
+                <div class="md:w-2/3">
+                    <div class="bg-black/50 p-6 md:p-8 border-l-4 border-vajra-saffron h-full flex flex-col justify-center">
+                        <h4 class="text-2xl font-display font-bold text-white mb-6 uppercase">Book Your Free Trial</h4>
+                        <form onsubmit="event.preventDefault(); alert('Request sent! Our team will call you shortly.');" class="space-y-5">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="relative group">
+                                    <input type="text" placeholder="Your Name" class="w-full bg-vajra-dark border border-white/10 p-4 text-white focus:outline-none focus:border-vajra-saffron transition-colors" required>
+                                </div>
+                                <div class="relative group">
+                                    <input type="tel" placeholder="Mobile Number" class="w-full bg-vajra-dark border border-white/10 p-4 text-white focus:outline-none focus:border-vajra-saffron transition-colors" required>
+                                </div>
+                            </div>
+                            <select class="w-full bg-vajra-dark border border-white/10 p-4 text-gray-400 focus:outline-none focus:border-vajra-saffron transition-colors">
+                                <option>Select Interest</option>
+                                <option>General Fitness</option>
+                                <option>Weight Loss</option>
+                                <option>CrossFit / Functional</option>
+                                <option>Personal Training</option>
+                            </select>
+                            <textarea placeholder="Any specific goals?" rows="3" class="w-full bg-vajra-dark border border-white/10 p-4 text-white focus:outline-none focus:border-vajra-saffron transition-colors"></textarea>
+                            
+                            <button type="submit" class="w-full bg-vajra-saffron text-black font-bold uppercase tracking-widest py-4 hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-300">
+                                Send Request
+                            </button>
+                            <p class="text-xs text-gray-500 mt-2">* Free trial valid for Mumbai residents only. Carry ID proof.</p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-8 reveal slide-up">
+                <div class="flex items-center gap-2">
+                     <i data-lucide="zap" class="h-6 w-6 text-vajra-saffron fill-current"></i>
+                    <span class="font-display font-bold text-2xl text-white tracking-widest uppercase">VAJRA</span>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-500 hover:text-vajra-saffron transition-colors transform hover:scale-110"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-vajra-saffron transition-colors transform hover:scale-110"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-vajra-saffron transition-colors transform hover:scale-110"><i data-lucide="youtube" class="w-6 h-6"></i></a>
+                </div>
+            </div>
+            <div class="text-center md:text-left border-t border-white/10 pt-8">
+                <p class="text-gray-600 text-xs uppercase tracking-wider">© 2024 Vajra Fitness India Pvt Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Sticky Navbar Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Enhanced Intersection Observer for Scroll Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15 // Trigger when 15% of the element is visible
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once animated
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
